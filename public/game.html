@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人狼ゲーム - プレイ中</title>
+  <link rel="stylesheet" href="/css/style.css?v=2">
+  <link rel="stylesheet" href="/css/game.css?v=2">
+</head>
+
+<body>
+  <div class="background-animation"></div>
+  <div class="container game-container fade-in">
+
+    <!-- 左サイドバー: 情報パネル -->
+    <aside class="game-sidebar glass-card">
+      <div class="sidebar-header">
+        <h1 class="game-title">WEREWOLF</h1>
+      </div>
+
+      <div class="info-card phase-card">
+        <div class="phase-icon" id="phaseIcon">☀️</div>
+        <div class="phase-details">
+          <h2 id="phaseDisplay">DAY PHASE</h2>
+          <span class="day-count">Day <span id="dayCount">1</span></span>
+        </div>
+      </div>
+
+      <div class="info-card timer-card">
+        <span class="timer-label">TIME REMAINING</span>
+        <div class="timer" id="timerDisplay">03:00</div>
+      </div>
+
+      <div class="info-card my-role-card">
+        <span class="card-label">YOUR ROLE</span>
+        <div class="role-icon" id="roleIcon">❓</div>
+        <div class="role-name" id="myRole">LOADING...</div>
+        <div class="role-team badge" id="myTeam">Unknown</div>
+        <div class="role-desc" id="roleDescription"></div>
+      </div>
+    </aside>
+
+    <!-- メインエリア: プレイフィールド -->
+    <main class="game-main">
+      <!-- アクション通知エリア -->
+      <div id="actionArea" class="action-area glass-card">
+        <!-- JSで動的にボタンなどが挿入される -->
+        <div class="action-placeholder">現在アクションはありません</div>
+      </div>
+
+      <!-- プレイヤーグリッド -->
+      <div class="players-container glass-card">
+        <h3 class="section-title">PLAYERS</h3>
+        <div id="gamePlayersList" class="game-players-grid">
+          <!-- プレイヤーカード -->
+        </div>
+      </div>
+    </main>
+
+    <!-- 右サイドバー: チャット & ログ -->
+    <aside class="game-chat-panel glass-card">
+      <div class="chat-header">
+        <div class="chat-tabs">
+          <button class="chat-tab active" data-chat="normal">GLOBAL</button>
+          <button class="chat-tab werewolf" data-chat="werewolf" id="werewolfChatTab"
+            style="display: none;">WEREWOLF</button>
+          <button class="chat-tab" data-chat="log">LOG</button>
+        </div>
+      </div>
+
+      <div class="chat-content-area">
+        <!-- 通常チャット -->
+        <div id="normalChatContainer" class="chat-view active">
+          <div id="gameChatMessages" class="chat-messages">
+            <div class="system-message">ゲーム開始</div>
+          </div>
+          <div class="chat-input-wrapper">
+            <input type="text" id="gameChatInput" placeholder="メッセージ..." maxlength="200" autocomplete="off">
+            <button id="sendGameChatBtn" class="btn btn-primary btn-icon-only">➤</button>
+          </div>
+        </div>
+
+        <!-- ログ (タブ切り替えで表示) -->
+        <div id="logContainer" class="chat-view">
+          <div id="gameLogMessages" class="log-messages">
+            <!-- ログ -->
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ゲーム結果モーダル -->
+  <div id="gameResultModal" class="modal">
+    <div class="modal-content glass-card result-modal">
+      <h2 id="resultTitle">GAME OVER</h2>
+      <div id="resultContent" class="result-content">
+        <!-- 結果詳細 -->
+      </div>
+      <button id="backToRoomBtn" class="btn btn-primary btn-large">BACK TO LOBBY</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/socket-client.js"></script>
+  <!-- game.js は ID構造が変わらない限り動作するはずだが、タブ切り替えロジック等は修正必要かも -->
+  <script src="/js/game.js"></script>
+
+  <script>
+    // 簡易的なタブ切り替えロジック (game.jsに取り込むべきだがhtml側で補完)
+    document.querySelectorAll('.chat-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        // アクティブタブ切り替え
+        document.querySelectorAll('.chat-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        // ビュー切り替え
+        const mode = tab.dataset.chat;
+        const normalContainer = document.getElementById('normalChatContainer');
+        const logContainer = document.getElementById('logContainer');
+
+        // game.js の既存ロジックと競合しないよう、表示制御のみ行う
+        // logモードならログを表示、それ以外(normal/werewolf)ならチャットを表示
+        if (mode === 'log') {
+          normalContainer.style.display = 'none';
+          logContainer.style.display = 'flex';
+        } else {
+          normalContainer.style.display = 'flex';
+          logContainer.style.display = 'none';
+
+          // werewolfチャットの送信先切り替え等は game.js が担当しているはず
+          // class変更のイベントを発火させて game.js に検知させるか、あるいは game.js 側でクリックイベントを拾っている
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

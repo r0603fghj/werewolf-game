@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人狼ゲーム - 名前入力</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body {
+      justify-content: center; /* 垂直中央揃え */
+    }
+    .welcome-screen {
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .game-logo {
+      font-size: 5rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="welcome-screen fade-in">
+      <div class="game-logo">🐺</div>
+      <h1 class="title">WEREWOLF</h1>
+      
+      <div class="glass-card">
+        <div class="form-group">
+          <label for="playerName">PLAYER NAME</label>
+          <input 
+            type="text" 
+            id="playerName" 
+            placeholder="名前を入力してください" 
+            maxlength="10"
+            autocomplete="off"
+            autofocus
+          >
+        </div>
+        <button id="startBtn" class="btn btn-primary btn-large">
+          GAME START
+        </button>
+      </div>
+      
+      <p style="text-align: center; margin-top: 20px; color: var(--text-muted); font-size: 0.8rem;">
+        &copy; 2026 Werewolf Game Project
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const playerNameInput = document.getElementById('playerName');
+    const startBtn = document.getElementById('startBtn');
+
+    // Enter キーでも送信
+    playerNameInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' && playerNameInput.value.trim()) {
+        startGame();
+      }
+    });
+
+    startBtn.addEventListener('click', startGame);
+
+    function startGame() {
+      const playerName = playerNameInput.value.trim();
+      
+      if (!playerName) {
+        // 入力欄をシェイクするなどの演出を入れたいが、とりあえずフォーカス
+        playerNameInput.focus();
+        playerNameInput.style.borderColor = 'var(--danger-color)';
+        setTimeout(() => {
+          playerNameInput.style.borderColor = '';
+        }, 500);
+        return;
+      }
+
+      // プレイヤー名を保存
+      localStorage.setItem('playerName', playerName);
+      
+      // ボタンをローディング状態に
+      startBtn.textContent = 'LOADING...';
+      startBtn.disabled = true;
+
+      // ホーム画面へ遷移
+      setTimeout(() => {
+        window.location.href = '/home';
+      }, 300);
+    }
+  </script>
+</body>
+</html>

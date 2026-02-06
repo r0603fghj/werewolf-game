@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人狼ゲーム - ホーム</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .home-screen {
+      max-width: 900px;
+      margin: 0 auto;
+      padding-top: 2rem;
+    }
+
+    .welcome-text {
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    .player-name-highlight {
+      color: var(--accent-color);
+      font-weight: 700;
+      position: relative;
+    }
+
+    .player-name-highlight::after {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: var(--accent-color);
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      opacity: 0.5;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .menu-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      height: 220px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .menu-card:hover::before {
+      opacity: 1;
+    }
+
+    .menu-icon {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-card:hover .menu-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .menu-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* room list specific */
+    .room-list-modal {
+      display: flex;
+      flex-direction: column;
+      width: 80%;
+      max-width: 800px;
+      height: 80vh;
+      max-height: 700px;
+    }
+
+    .room-list {
+      flex: 1;
+      overflow-y: auto;
+      margin: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .room-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      padding: 15px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+
+    .room-item:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="home-screen fade-in">
+      <h1 class="title">WEREWOLF</h1>
+      <p class="welcome-text">おかえりなさい、<span id="playerNameDisplay" class="player-name-highlight"></span></p>
+
+      <div class="menu-grid">
+        <div id="createRoomBtn" class="glass-card menu-card">
+          <div class="menu-icon">👑</div>
+          <div class="menu-title">ルーム作成</div>
+          <div class="menu-desc">ホストとして新しいゲームを作成します</div>
+        </div>
+
+        <div id="joinRoomBtn" class="glass-card menu-card">
+          <div class="menu-icon">🚪</div>
+          <div class="menu-title">ルーム参加</div>
+          <div class="menu-desc">IDを入力して既存のルームに入室します</div>
+        </div>
+
+        <div id="roomListBtn" class="glass-card menu-card">
+          <div class="menu-icon">📜</div>
+          <div class="menu-title">ルーム一覧</div>
+          <div class="menu-desc">公開されているルームを探します</div>
+        </div>
+      </div>
+
+      <!-- ルーム参加モーダル -->
+      <div id="joinModal" class="modal">
+        <div class="glass-card modal-content">
+          <h2>ENTER ROOM ID</h2>
+          <div class="form-group">
+            <input type="text" id="roomIdInput" placeholder="6桁のルームID" maxlength="6"
+              style="font-size: 1.5rem; letter-spacing: 5px; text-align: center; text-transform: uppercase;">
+          </div>
+          <div class="modal-buttons">
+            <button id="cancelJoinBtn" class="btn btn-secondary">CANCEL</button>
+            <button id="confirmJoinBtn" class="btn btn-primary">JOIN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ルーム一覧モーダル -->
+      <div id="roomListModal" class="modal">
+        <div class="glass-card modal-content room-list-modal">
+          <h2>ROOM LIST</h2>
+          <div id="roomListContainer" class="room-list">
+            <!-- ルーム一覧がここに表示される -->
+            <p style="text-align: center; color: var(--text-secondary);">ルームを検索中...</p>
+          </div>
+          <button id="closeRoomListBtn" class="btn btn-secondary">CLOSE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/socket-client.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,159 @@
+{
+  "innocent": {
+    "バカ": {
+      "id": "baka",
+      "team": "innocent",
+      "usageLimit": null,
+      "description": "何の能力も持たないが、本人は他の役職だと思い込んでいる",
+      "canBecomeBaka": false
+    },
+    "ドクター": {
+      "id": "doctor",
+      "team": "innocent",
+      "usageLimit": null,
+      "description": "選択したプレイヤーが死亡した場合、生き返らせることができる",
+      "canBecomeBaka": true,
+      "nightAction": true,
+      "visitTarget": true,
+      "consecutiveBlock": true
+    }
+  },
+  "impostor": {
+    "ブレイマー": {
+      "id": "blamer",
+      "team": "impostor",
+      "usageLimit": 2,
+      "description": "選択したプレイヤーの役職をインポスターに見せる",
+      "nightAction": true,
+      "visitTarget": true
+    },
+    "クリーナー": {
+      "id": "cleaner",
+      "team": "impostor",
+      "usageLimit": null,
+      "description": "選択したプレイヤーが死亡または追放された場合、役職を隠す",
+      "nightAction": true,
+      "visitTarget": true
+    }
+  },
+  "both": {
+    "ねずみ": {
+      "id": "nezumi",
+      "team": "both",
+      "usageLimit": 1,
+      "description": "選択したプレイヤーの役職と陣営を知ることができる",
+      "nightAction": true,
+      "visitTarget": true,
+      "canBecomeBaka": true,
+      "publicReveal": true
+    },
+    "ポリス": {
+      "id": "police",
+      "team": "both",
+      "usageLimit": null,
+      "description": "選択したプレイヤーの外出を防止する",
+      "nightAction": true,
+      "visitTarget": true,
+      "consecutiveBlock": true
+    },
+    "トラッパー": {
+      "id": "trapper",
+      "team": "both",
+      "usageLimit": null,
+      "description": "選択したプレイヤーの家にトラップを仕掛ける",
+      "nightAction": true,
+      "visitTarget": true
+    },
+    "ルックアウト": {
+      "id": "lookout",
+      "team": "both",
+      "usageLimit": null,
+      "description": "指定したプレイヤーの家への訪問者を知ることができる",
+      "nightAction": true,
+      "canBecomeBaka": true
+    },
+    "インベスティゲーター": {
+      "id": "investigator",
+      "team": "both",
+      "usageLimit": null,
+      "description": "選択したプレイヤーの役職を2択に絞り込む",
+      "nightAction": true,
+      "visitTarget": true
+    },
+    "挑発者": {
+      "id": "provoker",
+      "team": "both",
+      "usageLimit": 2,
+      "description": "選択したプレイヤーに翌日2票入った状態でスタートさせる",
+      "nightAction": true,
+      "visitTarget": true,
+      "canBecomeBaka": false
+    },
+    "トラッカー": {
+      "id": "tracker",
+      "team": "both",
+      "usageLimit": null,
+      "description": "選択したプレイヤーが訪問した家を知ることができる",
+      "nightAction": true,
+      "visitTarget": true
+    }
+  },
+  "neutral": {
+    "シリアルキラー": {
+      "id": "serialkiller",
+      "team": "neutral",
+      "usageLimit": null,
+      "description": "選択したプレイヤーを殺害できる。トラッパーやポリスの妨害を受けない",
+      "nightAction": true,
+      "visitTarget": true,
+      "killAbility": true,
+      "victoryCondition": "全員を殺害"
+    },
+    "ボマー": {
+      "id": "bomber",
+      "team": "neutral",
+      "usageLimit": null,
+      "description": "爆弾を設置または起爆できる",
+      "nightAction": true,
+      "visitTarget": true,
+      "killAbility": true,
+      "victoryCondition": "全員を殺害"
+    },
+    "サバイバー": {
+      "id": "survivor",
+      "team": "neutral",
+      "usageLimit": 3,
+      "description": "3回まで復活できる",
+      "nightAction": true,
+      "victoryCondition": "ゲーム終了まで生存"
+    },
+    "シーフ": {
+      "id": "thief",
+      "team": "neutral",
+      "usageLimit": 1,
+      "description": "プレイヤーを殺害し、役職を盗む",
+      "nightAction": true,
+      "visitTarget": true,
+      "killAbility": true,
+      "victoryCondition": "盗んだ役職の勝利条件"
+    },
+    "魔術師": {
+      "id": "magician",
+      "team": "neutral",
+      "usageLimit": null,
+      "description": "役職を予測して当たればキル、外れると自分が死ぬ",
+      "nightAction": true,
+      "killAbility": true,
+      "victoryCondition": "最後の一人になる"
+    },
+    "ゴースト": {
+      "id": "ghost",
+      "team": "neutral",
+      "usageLimit": null,
+      "description": "投票で追放されたら、ろうそくを置いた人を道連れにする",
+      "nightAction": true,
+      "visitTarget": true,
+      "victoryCondition": "追放後、ろうそくを置いた人を殺害"
+    }
+  }
+}

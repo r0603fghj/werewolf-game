@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人狼ゲーム - 待機室</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/room.css">
+</head>
+
+<body>
+  <div class="background-animation"></div>
+  <div class="container room-container fade-in">
+    <!-- ヘッダー -->
+    <header class="room-header glass-card">
+      <div class="room-info">
+        <h1 class="room-title">GAME LOBBY</h1>
+        <div class="room-id-chip" id="copyRoomIdBtn" title="クリックしてコピー">
+          <span class="label">ROOM ID</span>
+          <span class="value" id="roomIdDisplay">------</span>
+          <span class="icon">📋</span>
+        </div>
+      </div>
+      <div class="room-actions-top">
+        <button id="leaveRoomBtn" class="btn btn-danger btn-small">退室</button>
+      </div>
+    </header>
+
+    <div class="room-content-wrapper">
+      <!-- 左サイド: プレイヤー情報 -->
+      <aside class="left-panel glass-card">
+        <div class="panel-header">
+          <h2>PLAYERS</h2>
+          <span class="player-count"><span id="playerCount">0</span> / <span id="maxPlayers">15</span></span>
+        </div>
+        <div id="playersList" class="players-grid">
+          <!-- プレイヤーカード -->
+        </div>
+
+        <!-- チャットは左下に配置 -->
+        <div class="chat-wrapper">
+          <div id="chatMessages" class="chat-messages">
+            <div class="system-message">ルームに参加しました</div>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="チャット..." maxlength="200">
+            <button id="sendChatBtn" class="btn btn-primary btn-small">送信</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- メイン: 設定 -->
+      <main class="main-panel glass-card" id="configSection">
+        <div class="panel-header">
+          <h2>GAME SETTINGS</h2>
+          <span class="host-only-badge">HOST ONLY</span>
+        </div>
+
+        <div class="settings-grid">
+          <div class="setting-card">
+            <label>最大人数</label>
+            <input type="number" id="maxPlayersInput" min="4" max="15" value="15">
+          </div>
+          <div class="setting-card">
+            <label>議論時間(秒)</label>
+            <input type="number" id="discussionTimeInput" min="30" max="600" value="180">
+          </div>
+          <div class="setting-card">
+            <label>夜時間(秒)</label>
+            <input type="number" id="nightTimeInput" min="30" max="300" value="60">
+          </div>
+          <div class="setting-card">
+            <label>投票時間(秒)</label>
+            <input type="number" id="votingTimeInput" min="30" max="300" value="60">
+          </div>
+        </div>
+
+        <div class="roles-config-wrapper">
+          <h3>ROLE DISTRIBUTION</h3>
+          <div id="rolesConfig" class="roles-config-area">
+            <!-- JSで動的に生成される -->
+          </div>
+        </div>
+
+        <div class="action-footer">
+          <button id="saveConfigBtn" class="btn btn-secondary">設定を保存</button>
+          <button id="startGameBtn" class="btn btn-success btn-large">GAME START</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/socket-client.js"></script>
+  <script src="/js/room.js"></script>
+</body>
+
+</html>

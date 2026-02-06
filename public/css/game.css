@@ -1,0 +1,568 @@
+/* game.css - ゲーム画面のスタイル (High Visibility & Full Screen) */
+
+/* レイアウト - style.cssの.containerを確実に上書き */
+body .container.game-container {
+  width: 100vw !important;
+  max-width: none !important;
+  height: 100vh !important;
+  margin: 0 !important;
+  padding: 15px !important;
+  display: flex !important;
+  gap: 20px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* 左サイドバー */
+.game-sidebar {
+  width: 350px;
+  /* 幅を拡大 */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0;
+  /* パディング削除（内部カードで行う） */
+  flex-shrink: 0;
+  overflow-y: auto;
+  background: transparent;
+  /* 背景なし */
+}
+
+.game-title {
+  font-size: 2.2rem;
+  letter-spacing: 5px;
+  text-align: center;
+  margin-bottom: 20px;
+  background: linear-gradient(to right, #fff, #a29bfe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  text-shadow: 0 0 15px rgba(162, 155, 254, 0.5);
+}
+
+.info-card {
+  background: rgba(20, 20, 40, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  padding: 25px;
+  text-align: center;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+/* フェーズ表示 */
+.phase-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-align: left;
+  border-left: 8px solid var(--primary-color);
+}
+
+.phase-icon {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.phase-details h2 {
+  font-size: 1.8rem;
+  margin: 0;
+  text-transform: uppercase;
+  color: #fff;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.day-count {
+  font-size: 1.4rem;
+  color: #ccc;
+  font-weight: bold;
+}
+
+/* タイマー */
+.timer-card {
+  border-top: 6px solid var(--success-color);
+  padding: 15px;
+}
+
+.timer-label {
+  display: block;
+  font-size: 1rem;
+  letter-spacing: 2px;
+  color: #aaa;
+  margin-bottom: 5px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.timer {
+  font-family: 'Courier New', monospace;
+  font-size: 4.5rem;
+  /* さらに拡大 */
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  line-height: 1;
+}
+
+.timer.warning {
+  color: var(--warning-color);
+  text-shadow: 0 0 25px rgba(253, 203, 110, 0.7);
+  animation: pulse 1s infinite;
+}
+
+.timer.danger {
+  color: var(--danger-color);
+  text-shadow: 0 0 25px rgba(214, 48, 49, 0.7);
+  animation: pulse 0.5s infinite;
+}
+
+/* 役職カード */
+.my-role-card {
+  background: linear-gradient(135deg, rgba(20, 20, 40, 0.8) 0%, rgba(108, 92, 231, 0.2) 100%);
+  border: 3px solid var(--primary-color);
+  box-shadow: 0 0 30px rgba(108, 92, 231, 0.2);
+  padding: 30px 20px;
+}
+
+.card-label {
+  display: block;
+  font-size: 1rem;
+  letter-spacing: 3px;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+  font-weight: 900;
+}
+
+.role-icon {
+  font-size: 5rem;
+  margin-bottom: 15px;
+  line-height: 1;
+}
+
+.role-name {
+  font-size: 2.5rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+  color: #fff;
+  text-shadow: 0 2px 15px rgba(0, 0, 0, 0.8);
+}
+
+.role-desc {
+  font-size: 1.2rem;
+  color: #fff;
+  line-height: 1.6;
+  margin-top: 15px;
+  text-align: left;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #aaa;
+}
+
+/* メインエリア */
+.game-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: hidden;
+}
+
+/* アクションエリア */
+.action-area {
+  min-height: 120px;
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-bottom: none;
+  background: rgba(20, 20, 40, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+}
+
+.action-placeholder {
+  color: #888;
+  font-style: italic;
+  font-size: 1.3rem;
+  font-weight: 500;
+}
+
+.ability-info {
+  background: rgba(108, 92, 231, 0.25);
+  border-left: 8px solid var(--primary-color);
+  padding: 20px;
+  border-radius: 8px;
+  width: 100%;
+}
+
+.ability-info p {
+  margin-bottom: 0px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.action-buttons .btn {
+  font-size: 1.3rem;
+  padding: 15px 30px;
+  font-weight: bold;
+}
+
+/* プレイヤーグリッド */
+.players-container {
+  flex: 1;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: rgba(20, 20, 40, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  letter-spacing: 4px;
+  color: #ccc;
+  margin-bottom: 25px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  font-weight: 900;
+}
+
+.game-players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  /* 更に拡大 */
+  gap: 25px;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+/* プレイヤーカード */
+.player-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 25px 15px;
+  text-align: center;
+  transition: all 0.2s ease-out;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.player-card:hover {
+  transform: scale(1.03);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+.player-card.self {
+  border: 3px solid var(--warning-color);
+  box-shadow: 0 0 20px rgba(253, 203, 110, 0.4);
+  background: rgba(253, 203, 110, 0.05);
+}
+
+.player-card.selected {
+  border: 3px solid var(--success-color);
+  background: rgba(40, 167, 69, 0.2);
+  box-shadow: 0 0 30px rgba(40, 167, 69, 0.6);
+  transform: scale(1.05);
+}
+
+.player-card.dead {
+  opacity: 0.5;
+  filter: grayscale(1);
+  border-color: var(--danger-color);
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.player-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 15px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+  color: #fff;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.player-card.dead .player-avatar {
+  background: #333;
+  color: #777;
+  border-color: #555;
+}
+
+.player-name {
+  font-weight: 800;
+  font-size: 1.4rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  color: #fff;
+  margin-bottom: 5px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* 右サイドバー: チャット */
+.game-chat-panel {
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: rgba(10, 10, 20, 0.7);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.chat-header {
+  padding: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.chat-tabs {
+  display: flex;
+  gap: 10px;
+}
+
+.chat-tab {
+  flex: 1;
+  padding: 15px;
+  font-size: 1rem;
+  font-weight: 900;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #aaa;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+
+.chat-tab:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.chat-tab.active {
+  background: var(--primary-color);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 15px rgba(108, 92, 231, 0.4);
+}
+
+.chat-tab.werewolf.active {
+  background: var(--impostor-color);
+  box-shadow: 0 4px 15px rgba(214, 48, 49, 0.4);
+}
+
+.chat-content-area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.chat-view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: none;
+  flex-direction: column;
+}
+
+.chat-view.active {
+  display: flex;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* メッセージ */
+.chat-message {
+  padding: 15px 18px;
+  border-radius: 12px;
+  background: rgba(40, 40, 60, 0.9);
+  font-size: 1.2rem;
+  /* チャット文字大 */
+  line-height: 1.5;
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.chat-message.system {
+  background: rgba(253, 203, 110, 0.1);
+  color: #ffeaa7;
+  border: 2px solid rgba(253, 203, 110, 0.3);
+  font-weight: bold;
+  text-align: center;
+}
+
+.chat-message.werewolf {
+  background: rgba(214, 48, 49, 0.15);
+  border-left: 4px solid var(--impostor-color);
+}
+
+.chat-message .sender {
+  font-weight: 900;
+  color: var(--secondary-color);
+  margin-right: 10px;
+  font-size: 1rem;
+  display: block;
+  /* 改行して名前を目立たせる */
+  margin-bottom: 5px;
+}
+
+.chat-message .timestamp {
+  font-size: 0.85rem;
+  color: #888;
+  float: right;
+  margin-top: 5px;
+}
+
+.chat-input-wrapper {
+  padding: 20px;
+  background: rgba(20, 20, 40, 0.8);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  gap: 15px;
+}
+
+.chat-input-wrapper input {
+  padding: 15px 20px;
+  font-size: 1.2rem;
+  border-radius: 30px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.chat-input-wrapper input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 15px rgba(108, 92, 231, 0.3);
+}
+
+.btn-icon-only {
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  border-radius: 50%;
+}
+
+/* ログ */
+.log-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.log-message {
+  margin-bottom: 12px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: rgba(30, 30, 50, 0.8);
+  border-left: 5px solid #888;
+  color: #eee;
+}
+
+.log-message.system {
+  border-color: var(--primary-color);
+}
+
+.log-message.ability {
+  border-color: var(--success-color);
+  background: rgba(0, 184, 148, 0.15);
+}
+
+.log-message.death {
+  border-color: var(--danger-color);
+  background: rgba(214, 48, 49, 0.15);
+}
+
+/* モーダル */
+.result-modal {
+  background: rgba(10, 10, 25, 0.98);
+  border: 3px solid var(--accent-color);
+  max-width: 900px;
+  padding: 50px;
+  border-radius: 20px;
+  box-shadow: 0 0 100px rgba(0, 206, 201, 0.2);
+}
+
+.winner-announcement {
+  font-size: 4rem;
+  font-weight: 900;
+  margin-bottom: 40px;
+  text-shadow: 0 0 40px currentColor;
+  letter-spacing: 5px;
+}
+
+/* レスポンシブ */
+@media (max-width: 1200px) {
+
+  /* body .container.game-container の詳細度に勝つためにここも詳細度を上げる */
+  body .container.game-container {
+    flex-direction: column !important;
+    overflow-y: auto !important;
+    height: auto !important;
+    min-height: 100vh !important;
+  }
+
+  .game-sidebar,
+  .game-chat-panel,
+  .players-container {
+    width: 100%;
+    overflow: visible;
+  }
+
+  .game-sidebar {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-bottom: 0;
+  }
+
+  .info-card {
+    flex: 1;
+    min-width: 250px;
+  }
+
+  .game-chat-panel {
+    height: 600px;
+  }
+}
